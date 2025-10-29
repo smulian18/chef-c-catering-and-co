@@ -1,0 +1,72 @@
+import React, { useEffect, useMemo, useState } from "react";
+</div>
+</form>
+</Card>
+
+
+<Card>
+<div className="text-lg font-semibold">Why Chef C?</div>
+<ul className="mt-4 space-y-3 text-sm text-gray-700">
+<li className="flex gap-2"><Star className="h-4 w-4"/> 4.9⭐ client satisfaction</li>
+<li className="flex gap-2"><Truck className="h-4 w-4"/> On-time delivery, always</li>
+<li className="flex gap-2"><Clock className="h-4 w-4"/> Flexible rescheduling policy</li>
+<li className="flex gap-2"><UtensilsCrossed className="h-4 w-4"/> Seasonal & customizable menus</li>
+</ul>
+<div className="mt-6 rounded-2xl bg-gray-50 p-4 text-sm text-gray-700">
+Need help choosing? <button onClick={() => navigate(routes.contact)} className="font-semibold underline">Talk to us</button> and we'll tailor a menu for your event.
+</div>
+</Card>
+</div>
+</Container>
+</Section>
+</main>
+);
+}
+
+
+// ---- App -------------------------------------------------------------------
+export default function App() {
+const hash = useHashRoute();
+const page = useMemo(() => {
+if (hash.startsWith("#/order/")) {
+const kind = hash.split("/")[2];
+return <OrderPage kind={kind} />;
+}
+switch (hash) {
+case routes.menu:
+return <MenuPage />;
+case routes.about:
+return <AboutPage />;
+case routes.gallery:
+return <GalleryPage />;
+case routes.contact:
+return <ContactPage />;
+case routes.home:
+default:
+return <HomePage />;
+}
+}, [hash]);
+
+
+return (
+<div className="min-h-screen bg-white text-gray-900">
+<Nav />
+{page}
+<Footer />
+{/* Quick Order Dock */}
+<div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2">
+<div className="flex items-center gap-2 rounded-2xl border border-gray-200 bg-white/90 px-2 py-2 shadow-lg backdrop-blur">
+<Button variant="ghost" onClick={() => navigate(routes.orderCatering)}>
+<UtensilsCrossed className="h-4 w-4"/> Catering
+</Button>
+<Button variant="ghost" onClick={() => navigate(routes.orderMealPrep)}>
+<Clock className="h-4 w-4"/> Meal Prep
+</Button>
+<Button variant="ghost" onClick={() => navigate(routes.orderDesserts)}>
+<Cake className="h-4 w-4"/> Desserts
+</Button>
+</div>
+</div>
+</div>
+);
+}
